@@ -1,0 +1,116 @@
+name: timemanager_dev
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: timemanager_db
+    env_file:
+      - .env.dev
+    environment:
+      POSTGRES_DB: ${DB_NAME:-timemanager_db}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - postgres_logs:/var/log/postgresql
+    ports:
+      - "5432:5432"
+    networks:
+      - timemanager_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: timemanager_backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./backend:/app
+      - backend_logs:/app/logs
+    env_file:
+      - .env.dev
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [timemanager_network]
+    stdin_open: true
+    tty: true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Web dev server (hot reload)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+      target: web-dev
+    container_name: timemanager_frontend
+    volumes:
+      - ./frontend:/app
+      - /app/.dart_tool
+      - /app/build
+      - frontend_logs:/app/logs
+    networks: [timemanager_network]
+    stdin_open: true
+    tty: true
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  proxy:
+    image: nginx:1.25-alpine
+    container_name: timemanager_proxy
+    volumes:
+      - ./proxy/nginx.dev.conf:/etc/nginx/nginx.conf:ro
+      - nginx_logs:/var/log/nginx
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+      - frontend
+    networks: [timemanager_network]
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Android build container (no need to run by default)
+  android_builder:
+    profiles: ["android-build"]  
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+      target: android-builder    
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    # CORRECTION ICI : On nettoie d'abord, on récupère les dépendances, puis on build
+    command: bash -lc "flutter clean && flutter pub get && flutter build apk --release"
+    networks: [timemanager_network]
+
+volumes:
+  postgres_data:
+  postgres_logs:
+  backend_logs:
+  frontend_logs:
+  nginx_logs:
+
+networks:
+  timemanager_network:
+    driver: bridge

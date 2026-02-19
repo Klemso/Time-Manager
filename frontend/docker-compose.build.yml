@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  flutter-builder:
+    # Indique à Docker de construire l'image en utilisant notre Dockerfile.build
+    build:
+      context: .
+      dockerfile: Dockerfile.build
+      # Passe l'argument FLAVOR au Dockerfile
+      args:
+        - FLAVOR=${FLAVOR:-dev} # Utilise la variable d'environnement FLAVOR, ou 'dev' par défaut
+
+    # C'est la partie la plus importante :
+    # On monte un volume pour récupérer les fichiers APK générés.
+    volumes:
+      # Monte le dossier 'apk_builds' de notre machine locale...
+      # ...dans le dossier où Flutter place les APKs à l'intérieur du conteneur.
+      - ./apk_builds:/app/build/app/outputs/flutter-apk

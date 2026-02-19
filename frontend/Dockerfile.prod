@@ -1,0 +1,31 @@
+# --- Étape 1: Builder ---
+FROM ghcr.io/cirruslabs/flutter:3.35.5 AS builder
+
+WORKDIR /app
+
+# Copier les fichiers de dépendances
+COPY pubspec.yaml pubspec.lock* ./
+
+# Installer les dépendances
+RUN flutter pub get
+
+# Copier tout le code source
+COPY . .
+
+# Construire l'application web en mode release avec FLAVOR=prod
+RUN flutter build web --release --dart-define=FLAVOR=prod
+
+# --- Étape 2: Serveur de production ---
+FROM nginx:1.25-alpine
+
+# Copier les fichiers web compilés depuis l'étape de build
+COPY --from=builder /app/build/web /usr/share/nginx/html
+
+# Copier une configuration nginx personnalisée (optionnel)
+# COPY nginx.conf /etc/nginx/nginx.conf
+
+# Exposer le port 80
+EXPOSE 80
+
+# Nginx démarre automatiquement avec l'image de base
+CMD ["nginx", "-g", "daemon off;"]

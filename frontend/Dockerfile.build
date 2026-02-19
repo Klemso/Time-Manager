@@ -1,0 +1,23 @@
+# Utilise une image publique qui contient déjà le SDK Flutter et Android
+# Image vérifiée et fonctionnelle : instrumentisto/flutter:3.22
+FROM instrumentisto/flutter:3.22
+
+# Définit le répertoire de travail à l'intérieur du conteneur
+WORKDIR /app
+
+# Copie les fichiers de configuration de notre projet dans le conteneur
+COPY pubspec.* ./
+COPY analysis_options.yaml ./
+
+# Installe les dépendances Flutter
+RUN flutter pub get
+
+# Copie le reste du code source de l'application
+COPY . .
+
+# Argument pour spécifier le "flavor" (dev ou prod) depuis la ligne de commande
+ARG FLAVOR=dev
+
+# La commande qui va construire l'APK.
+# Elle utilise le flavor passé en argument.
+RUN flutter build apk --flavor ${FLAVOR} --dart-define=FLAVOR=${FLAVOR}

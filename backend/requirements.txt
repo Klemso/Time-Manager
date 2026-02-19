@@ -1,0 +1,21 @@
+# Dépendances de production uniquement
+# Pour le développement et les tests, installer requirements-dev.txt
+
+# Framework web
+Django==5.2.7
+djangorestframework==3.16.1
+djangorestframework-simplejwt==5.5.1
+
+# Configuration et CORS
+python-dotenv==1.1.1
+django-cors-headers==3.14.0
+
+# Filtres et documentation API
+django-filter==23.5
+drf-spectacular==0.28.0
+
+# Serveur WSGI pour production
+gunicorn==23.0.0
+
+# Base de données PostgreSQL
+psycopg2-binary==2.9.10

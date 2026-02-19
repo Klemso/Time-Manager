@@ -1,0 +1,16 @@
+# Dépendances de développement et de test uniquement
+# Ces packages ne doivent PAS être installés en production
+
+# Framework de test
+pytest==7.4.4
+pytest-django==4.11.1
+pytest-cov==4.1.0
+coverage==7.10.7
+
+# Génération de données de test
+Faker==19.13.0
+
+flake8==6.1.0
+
+# Installation des dépendances de production
+-r requirements.txt

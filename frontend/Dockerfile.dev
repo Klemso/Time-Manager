@@ -1,0 +1,75 @@
+# syntax=docker/dockerfile:1.7
+
+############################
+# Base Flutter (multi-arch)
+############################
+ARG FLUTTER_VERSION=3.35.5
+FROM ghcr.io/cirruslabs/flutter:${FLUTTER_VERSION} AS flutter-base
+WORKDIR /app
+ENV FLUTTER_SUPPRESS_ANALYTICS=true \
+    PUB_CACHE=/root/.pub-cache \
+    FLUTTER_ROOT=/sdks/flutter
+
+# Configuration pour connexions lentes - augmente les timeouts
+RUN git config --global http.postBuffer 524288000 && \
+    git config --global http.lowSpeedLimit 0 && \
+    git config --global http.lowSpeedTime 999999 && \
+    flutter config --enable-web
+
+############################
+# Web Dev target (no Android)
+############################
+FROM flutter-base AS web-dev
+# Keep Android vars empty so tooling won't try adb
+ENV ANDROID_HOME= \
+    ANDROID_SDK_ROOT= \
+    FLUTTER_CHANNEL=stable
+
+# Remove any SDK if the base image ships one
+RUN rm -rf /opt/android-sdk-linux || true
+
+# Efficient caching - separate layers for dependencies
+COPY pubspec.yaml pubspec.lock* ./
+RUN flutter pub get
+
+# Source
+COPY . .
+
+# Pre-cache the web build to avoid long wait on first run
+RUN flutter clean && flutter pub get
+
+EXPOSE 3000
+CMD ["flutter", "run", "-d", "web-server", "--web-hostname", "0.0.0.0", "--web-port", "3000"]
+
+############################
+# Android Build target (CI/builds)
+############################
+FROM flutter-base AS android-builder
+# Install Java + minimal Android cmdline tools
+# (these steps are typical; adjust versions as needed)
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    unzip openjdk-17-jdk ca-certificates git curl \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV ANDROID_SDK_ROOT=/opt/android-sdk-linux
+RUN mkdir -p ${ANDROID_SDK_ROOT}/cmdline-tools \
+ && curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdtools.zip \
+ && mkdir -p ${ANDROID_SDK_ROOT}/cmdline-tools/tools \
+ && unzip -q /tmp/cmdtools.zip -d ${ANDROID_SDK_ROOT}/cmdline-tools/tools \
+ && rm /tmp/cmdtools.zip
+
+ENV PATH=$PATH:${ANDROID_SDK_ROOT}/cmdline-tools/tools/bin:${ANDROID_SDK_ROOT}/platform-tools:${ANDROID_SDK_ROOT}/emulator
+# Accept licenses + install platforms/build-tools required by your app
+RUN yes | sdkmanager --licenses
+# Example; align with your `android/app/build.gradle`
+RUN sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+# Caching
+WORKDIR /app
+COPY pubspec.yaml pubspec.lock* ./
+RUN flutter pub get
+COPY . .
+
+# Default is just to show how to build; override this in CI or compose command
+CMD ["bash", "-lc", "flutter build apk --release && ls -al build/app/outputs/**/*"]

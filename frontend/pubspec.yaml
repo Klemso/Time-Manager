@@ -1,0 +1,58 @@
+name: timemanager_frontend
+description: "Time Manager Flutter Frontend Application"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  flutter_bloc: 8.1.5
+  
+  # Networking
+  dio: 5.4.3
+  
+  # UI / Charts
+  fl_chart: 0.68.0
+  
+  # Date/Time formatting
+  intl: ^0.18.0
+  
+  # Local Storage (JWT tokens) - TODO: Replace with flutter_secure_storage later
+  shared_preferences: ^2.2.2
+  
+  # Icons
+  cupertino_icons: ^1.0.2
+  flutter_secure_storage: 9.2.2
+  percent_indicator: ^4.2.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  
+  # Linting
+  flutter_lints: ^3.0.0
+  
+  # Testing
+  bloc_test: 9.1.7
+  mockito: 5.4.4
+
+  # golden_toolkit was removed because it's discontinued and caused CI
+  # instability. If you need golden tests later, prefer the built-in
+  # `matchesGoldenFile` from `flutter_test` or a maintained package.
+
+flutter:
+  uses-material-design: true
+  assets:
+    - config/dev_config.json
+    - config/prod_config.json
+
+dependency_overrides:
+  # Force these internal packages to versions that support SDK 34
+  path_provider_android: 2.2.12
+  shared_preferences_android: 2.3.0

@@ -1,0 +1,303 @@
+# ==========================================
+# Python / Django Backend
+# ==========================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+backend/lib/
+backend/lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+virtualenv/
+backend/.venv/
+backend/venv/
+
+# Django
+*.log
+local_settings.py
+backend/staticfiles/
+backend/media/
+media/
+staticfiles/
+
+# Django migrations (optionnel - décommentez si vous voulez les ignorer)
+# **/migrations/*.py
+# !**/migrations/__init__.py
+
+# ==========================================
+# Flutter Frontend
+# ==========================================
+
+# Flutter/Dart/Pub related
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.packages
+frontend/.pub-cache/
+frontend/.pub/
+frontend/build/
+frontend/.metadata
+
+# Web related
+frontend/lib/generated_plugin_registrant.dart
+
+# Symbolication related
+frontend/app.*.symbols
+
+# Obfuscation related
+frontend/app.*.map.json
+
+# Android related
+frontend/**/android/**/gradle-wrapper.jar
+frontend/**/android/.gradle
+frontend/**/android/captures/
+frontend/**/android/gradlew
+frontend/**/android/gradlew.bat
+frontend/**/android/local.properties
+frontend/**/android/**/GeneratedPluginRegistrant.java
+frontend/**/android/key.properties
+frontend/*.jks
+
+# iOS/XCode related
+frontend/**/ios/**/*.mode1v3
+frontend/**/ios/**/*.mode2v3
+frontend/**/ios/**/*.moved-aside
+frontend/**/ios/**/*.pbxuser
+frontend/**/ios/**/*.perspectivev3
+frontend/**/ios/**/*sync/
+frontend/**/ios/**/.sconsign.dblite
+frontend/**/ios/**/.tags*
+frontend/**/ios/**/.vagrant/
+frontend/**/ios/**/DerivedData/
+frontend/**/ios/**/Icon?
+frontend/**/ios/**/Pods/
+frontend/**/ios/**/.symlinks/
+frontend/**/ios/**/profile
+frontend/**/ios/**/xcuserdata
+frontend/**/ios/.generated/
+frontend/**/ios/Flutter/.last_build_id
+frontend/**/ios/Flutter/App.framework
+frontend/**/ios/Flutter/Flutter.framework
+frontend/**/ios/Flutter/Flutter.podspec
+frontend/**/ios/Flutter/Generated.xcconfig
+frontend/**/ios/Flutter/ephemeral
+frontend/**/ios/Flutter/app.flx
+frontend/**/ios/Flutter/app.zip
+frontend/**/ios/Flutter/flutter_assets/
+frontend/**/ios/Flutter/flutter_export_environment.sh
+frontend/**/ios/ServiceDefinitions.json
+frontend/**/ios/Runner/GeneratedPluginRegistrant.*
+
+# macOS
+frontend/**/macos/Flutter/GeneratedPluginRegistrant.swift
+frontend/**/macos/Flutter/ephemeral
+
+# Linux
+frontend/**/linux/flutter/generated_plugin_registrant.cc
+frontend/**/linux/flutter/generated_plugin_registrant.h
+frontend/**/linux/flutter/generated_plugins.cmake
+
+# Windows
+frontend/**/windows/flutter/generated_plugin_registrant.cc
+frontend/**/windows/flutter/generated_plugin_registrant.h
+frontend/**/windows/flutter/generated_plugins.cmake
+
+# Coverage
+frontend/coverage/
+
+# ==========================================
+# IDE / Editors
+# ==========================================
+
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+*.iml
+*.ipr
+*.iws
+
+# ==========================================
+# OS Specific
+# ==========================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ==========================================
+# Testing & Coverage
+# ==========================================
+
+.coverage
+.coverage.*
+.tox/
+htmlcov/
+.pytest_cache/
+*.cover
+*.py,cover
+.hypothesis/
+.cache
+nosetests.xml
+coverage.xml
+*.coveragerc
+.nyc_output
+
+# ==========================================
+# Environment Variables
+# ==========================================
+
+.env
+.env.dev
+.env.prod
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Gardez les templates d'exemple
+!.env.example
+!.env.prod.example
+
+# ==========================================
+# Docker
+# ==========================================
+
+*.pid
+*.seed
+*.pid.lock
+docker-compose.override.yml
+
+# ==========================================
+# Database
+# ==========================================
+
+postgres_data/
+*.sql
+*.sqlite
+*.db
+*.sqlite3
+
+# ==========================================
+# Logs
+# ==========================================
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# ==========================================
+# Misc
+# ==========================================
+
+.todo
+TODO.md
+TODO.txt
+notes.txt
+notes/
+scratch/
+temp/
+tmp/
+.scratch/
+
+# Fichiers personnels
+memo.txt
+perso/
+draft/
+brouillon/
+docs/local/
+docs/*.local.pdf
+docs/context.pdf
+docs/local/bootstrap-frontend.pdf
+docs/local/bootstrap-back_end.pdf
+docs/local/bootstrap-devops.pdf
+
+# Fichiers de backup
+*.bak
+*.backup
+*.old
+*.orig
+*~.nib
+*.swp
+*.swo
+
+/scripts/tests/
+/test-resilience.sh
+/test-resilience.ps1

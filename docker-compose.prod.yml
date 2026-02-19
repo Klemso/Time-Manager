@@ -1,0 +1,112 @@
+name: timemanager_prod
+
+services:
+  # PostgreSQL Database (Production)
+  db:
+    image: postgres:16-alpine
+    container_name: timemanager_db_prod
+    env_file:
+      - .env.prod
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data_prod:/var/lib/postgresql/data
+      - postgres_logs_prod:/var/log/postgresql
+    networks:
+      - timemanager_network_prod
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  # Django Backend (Production)
+  backend:
+    # build:
+    #   context: ./backend
+    #   dockerfile: Dockerfile.prod
+    # instead of build, you can use the prebuilt image:  
+    image: ghcr.io/epitechmscpropromo2027/t-dev-700-project-nce_15/backend:latest
+    platform: linux/amd64
+    container_name: timemanager_backend_prod
+    volumes:
+      - backend_logs_prod:/app/logs
+      - static_files_prod:/app/staticfiles
+    env_file:
+      - .env.prod
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - timemanager_network_prod
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  # Flutter Frontend (Production)
+  frontend:
+    # build:
+    #   context: ./frontend
+    #   dockerfile: Dockerfile.prod
+    # instead of build, you can use the prebuilt image:
+    image: ghcr.io/epitechmscpropromo2027/t-dev-700-project-nce_15/frontend:latest
+    platform: linux/amd64
+    container_name: timemanager_frontend_prod
+    volumes:
+      - frontend_logs_prod:/var/log/nginx
+    networks:
+      - timemanager_network_prod
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  # Nginx Reverse Proxy (Production)
+  proxy:
+    image: nginx:1.25-alpine
+    container_name: timemanager_proxy_prod
+    volumes:
+      - ./proxy/nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - nginx_logs_prod:/var/log/nginx
+      - static_files_prod:/app/staticfiles:ro
+    ports:
+      - "80:80"
+      - "443:443"  # Pour HTTPS en production
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - timemanager_network_prod
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+volumes:
+  postgres_data_prod:
+  postgres_logs_prod:
+  backend_logs_prod:
+  frontend_logs_prod:
+  nginx_logs_prod:
+  static_files_prod:
+
+networks:
+  timemanager_network_prod:
+    driver: bridge
