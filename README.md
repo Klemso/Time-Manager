@@ -6,7 +6,7 @@ Application web de gestion du temps avec backend Django et frontend Flutter, ent
 
 ---
 
-## 🚀 Démarrage Rapide - Développement
+## Démarrage Rapide - Développement
 
 ### Prérequis
 
@@ -49,7 +49,7 @@ Après seeding dev :
 - **Managers** : `[username]` / `manager123`
 - **Employés** : `[username]` / `user123`
 
-📖 **Liste complète** : [docs/seeding/DEV_DATA_CREDENTIALS.md](docs/seeding/DEV_DATA_CREDENTIALS.md)
+**Liste complète** : [docs/seeding/DEV_DATA_CREDENTIALS.md](docs/seeding/DEV_DATA_CREDENTIALS.md)
 
 ### Commandes Utiles
 
@@ -72,7 +72,7 @@ docker-compose down
 
 ---
 
-## 🏭 Démarrage - Production
+## Démarrage - Production
 
 ### Installation Production
 
@@ -83,7 +83,7 @@ cd T-DEV-700-project-NCE_15
 
 # 2. Configurer les variables d'environnement
 cp .env.prod.example .env.prod
-# ⚠️ IMPORTANT : Modifier .env.prod avec vos valeurs sécurisées
+# IMPORTANT : Modifier .env.prod avec vos valeurs sécurisées
 
 # 3. Lancer les conteneurs en production
 docker-compose -f docker-compose.prod.yml up -d
@@ -119,7 +119,7 @@ DB_PASSWORD=mot-de-passe-très-sécurisé
 - **Application** : http://[domaine].com (ou http://localhost)
 - **Admin Django** : http://[domaine].com/admin/
 
-⚠️ **Changer immédiatement les mots de passe par défaut après le premier déploiement !**
+**Changer immédiatement les mots de passe par défaut après le premier déploiement !**
 
 ### Backup & Maintenance
 
@@ -134,13 +134,13 @@ bash scripts/backup/restore.sh backups/prod_db_backup_2026-01-09_14-30-00.sql
 docker-compose -f docker-compose.prod.yml logs -f
 ```
 
-📖 **Documentation complète** : [docs/backup_restore/BACKUP.md](docs/backup_restore/BACKUP.md)
+**Documentation complète** : [docs/backup_restore/BACKUP.md](docs/backup_restore/BACKUP.md)
 
 ---
 
 ## 📚 Documentation
 
-### 🏗️ Architecture & Design
+### Architecture & Design
 
 | Document | Description |
 |----------|-------------|
@@ -148,14 +148,14 @@ docker-compose -f docker-compose.prod.yml logs -f
 | [**TECHSTACK.md**](docs/architecture/TECHSTACK.md) | Technologies utilisées et justifications des choix |
 | [**ROLES-ET-PERMISSIONS.md**](docs/architecture/ROLES-ET-PERMISSIONS.md) | Système de rôles et permissions (Admin, Manager, Employee) |
 
-### 🔧 Scripts & Outils
+### Scripts & Outils
 
 | Document | Description |
 |----------|-------------|
 | [**GUIDE-SCRIPTS.md**](docs/scripts/GUIDE-SCRIPTS.md) | Guide complet des scripts (backup, seed, tests) |
 | [**TESTS-RESILIENCE.md**](docs/scripts/TESTS-RESILIENCE.md) | Tests de résilience Docker et persistance des logs |
 
-### 🗃️ Base de Données
+### Base de Données
 
 | Document | Description |
 |----------|-------------|
@@ -168,21 +168,21 @@ docker-compose -f docker-compose.prod.yml logs -f
 | [**BACKUP.md**](docs/backup_restore/BACKUP.md) | Guide backup/restore de la base de données |
 | [**TEST-BACKUP-RESTORE-REPORT.md**](docs/backup_restore/TEST-BACKUP-RESTORE-REPORT.md) | Rapports de tests backup/restore |
 
-### 🐳 Docker & Déploiement
+### Docker & Déploiement
 
 | Document | Description |
 |----------|-------------|
 | [**DOCKER-GUIDE.md**](docs/docker_doc/DOCKER-GUIDE.md) | Guide complet Docker (architecture, volumes, logs) |
 | [**DOCKER-COMMANDS.md**](docs/docker_doc/DOCKER-COMMANDS.md) | Aide-mémoire des commandes Docker essentielles |
 
-### 🌐 API
+### API
 
 | Document | Description |
 |----------|-------------|
 | [**API.md**](docs/api/API.md) | Documentation des endpoints API REST |
 | [**ROUTING-AND-URL-ARCHITECTURE.md**](docs/api/ROUTING-AND-URL-ARCHITECTURE.md) | Architecture du routage URL |
 
-### 🧪 Tests & CI/CD
+### Tests & CI/CD
 
 | Document | Description |
 |----------|-------------|
@@ -190,31 +190,6 @@ docker-compose -f docker-compose.prod.yml logs -f
 | [**TESTS-BACKEND.md**](docs/test_ci/TESTS-BACKEND.md) | Tests backend Django (pytest, couverture) |
 
 ---
-
-## 🤝 Rejoindre le Projet
-
-### Pour les Développeurs
-
-1. **Fork le projet** sur GitHub
-2. **Cloner votre fork** :
-   ```bash
-   git clone https://github.com/VOTRE-USERNAME/T-DEV-700-project-NCE_15.git
-   ```
-3. **Créer une branche** pour votre fonctionnalité :
-   ```bash
-   git checkout -b feat/ma-nouvelle-fonctionnalite
-   ```
-4. **Développer** en suivant nos conventions (voir ci-dessous)
-5. **Tester** vos modifications :
-   ```bash
-   docker-compose exec backend pytest
-   docker-compose exec frontend flutter test
-   ```
-6. **Commit** avec des messages clairs (Conventional Commits) :
-   ```bash
-   git commit -m "feat: ajout de la fonctionnalité X"
-   ```
-7. **Push** et créer une **Pull Request**
 
 ### Conventions de Code
 
@@ -280,11 +255,11 @@ docker-compose -f docker-compose.prod.yml logs -f
 - **CI/CD** : GitHub Actions
 - **Tests** : pytest (backend), flutter test (frontend)
 
-📖 **Détails complets** : [docs/architecture/TECHSTACK.md](docs/architecture/TECHSTACK.md)
+**Détails complets** : [docs/architecture/TECHSTACK.md](docs/architecture/TECHSTACK.md)
 
 ---
 
-## 📊 Structure du Projet
+## Structure du Projet
 
 ```
 T-DEV-700-project-NCE_15/
@@ -297,37 +272,6 @@ T-DEV-700-project-NCE_15/
 └── docker-compose.prod.yml # Config Docker Prod
 ```
 
-📖 **Structure détaillée** : [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md)
-
----
-
-## 🔒 Sécurité
-
-- ⚠️ Ne **jamais** committer `.env` ou `.env.prod`
-- 🔑 Utiliser des mots de passe forts en production
-- 🔐 Changer la `SECRET_KEY` Django en production
-- 🚫 Désactiver `DEBUG=False` en production
-- 🌐 Configurer `ALLOWED_HOSTS` correctement
-- 🔒 Utiliser HTTPS en production (certificats SSL)
-
----
-
-## 📝 Licence
-
-Ce projet est développé dans le cadre du cursus Epitech MSc Pro.
-
----
-
-## 👥 Équipe
-
-Projet réalisé par les étudiants de la promotion MSc Pro 2027 - Epitech Nice.
-
----
-
-## 🆘 Support
-
-- **Documentation** : Consultez le dossier [docs/](docs/)
-- **Issues** : Ouvrez une issue sur GitHub
-- **Questions** : Contactez l'équipe de développement
+**Structure détaillée** : [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md)
 
 ---
